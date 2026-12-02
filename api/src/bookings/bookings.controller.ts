@@ -45,3 +45,5 @@ export class BookingsService {
     });
   }
 }
+import { CreateBookingDto } from './dto/create-booking.dto';
+import { CreateBookingDto } from './dto/create-booking.dto';
