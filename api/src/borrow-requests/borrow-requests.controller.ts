@@ -1,6 +1,16 @@
 
-import { Controller, Get } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Patch,
+  Body,
+  Param,
+  ParseIntPipe,
+} from '@nestjs/common';
+
 import { BorrowRequestsService } from './borrow-requests.service';
+import { BorrowStatus } from '@prisma/client';
 
 @Controller('borrow-requests')
 export class BorrowRequestsController {
@@ -9,5 +19,18 @@ export class BorrowRequestsController {
   @Get()
   findAll() {
     return this.service.findAll();
+  }
+
+  @Post()
+  create(@Body() data: { userId: number; bookId: number }) {
+    return this.service.create(data);
+  }
+
+  @Patch(':id/status')
+  updateStatus(
+    @Param('id', ParseIntPipe) id: number,
+    @Body('status') status: BorrowStatus,
+  ) {
+    return this.service.updateStatus(id, status);
   }
 }
