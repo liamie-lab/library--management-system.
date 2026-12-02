@@ -34,3 +34,13 @@ export class BorrowRequestsController {
     return this.service.updateStatus(id, status);
   }
 }
+import { UseGuards } from '@nestjs/common';
+import { AdminGuard } from '../auth/admin.guard';
+@UseGuards(AdminGuard)
+@Patch(':id/status')
+updateStatus(
+  @Param('id', ParseIntPipe) id: number,
+  @Body('status') status: BorrowStatus,
+) {
+  return this.service.updateStatus(id, status);
+}
